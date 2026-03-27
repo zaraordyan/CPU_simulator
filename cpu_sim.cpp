@@ -93,7 +93,7 @@ Bit isZero(const Byte& a) {
     Bit result = 1;
 
     for (int i = 0; i < 8; i++) {
-        result = result & (a[i] == 0);
+        result = AND(result, NOT(a[i]));
     }
 
     return result;
@@ -205,4 +205,27 @@ ALUResult ALU(const Byte& a, const Byte& b, ALUOp op) {
     out.flags.N = out.result[7];
 
     return out;
+}
+
+Bit evalCondition(const Byte& x, const ConditionMask& cond) {
+    Bit result = 0;
+    ConditionMask f;
+
+    f.lt = x[7]; 
+    
+    f.eq = 1;
+    for (int i = 0; i < 8; i++) {
+        if (x[i] != 0) {
+            f.eq = 0;
+            break;
+        }
+    }
+
+    f.gt = AND(NOT(f.lt), NOT(f.eq));
+
+    result = OR(result, AND(cond.lt, f.lt));
+    result = OR(result, AND(cond.eq, f.eq));
+    result = OR(result, AND(cond.gt, f.gt));
+
+    return result;
 }

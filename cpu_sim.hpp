@@ -50,3 +50,9 @@ enum class ALUOp {
     INC,
     DEC
 };
+
+struct ConditionMask {
+    Bit lt;
+    Bit eq;
+    Bit gt;
+};

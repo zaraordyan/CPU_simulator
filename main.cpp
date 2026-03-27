@@ -52,6 +52,9 @@ int main() {
     ALUResult nott = ALU(a, b, ALUOp::INV);
     printALUResult(nott);
 
+    Bit cond = evalCondition(a, {0,0,1});
+    std::cout << int(cond) << std::endl;
+
     // Byte result = Bit8Adder(a, b, c);
 
     // printByte(result);
