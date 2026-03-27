@@ -21,3 +21,32 @@ struct byteAdderResult {
     Byte sum;
     Bit carry;
 };
+
+struct AUResult {
+    Byte result;
+    Bit carry;
+    Bit overflow;
+};
+
+struct Flags {
+    Bit Z;
+    Bit N;
+    Bit C;
+    Bit V;
+};
+
+struct ALUResult {
+    Byte result;
+    Flags flags;
+};
+
+enum class ALUOp {
+    AND,
+    OR,
+    XOR,
+    INV,
+    ADD,
+    SUB,
+    INC,
+    DEC
+};
